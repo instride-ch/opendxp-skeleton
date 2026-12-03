@@ -168,7 +168,13 @@ task('deploy:backup:db', static function () {
 
         return;
     }
+    
+    if (!test(sprintf('[ -f %s ]', escapeshellarg(get('deploy_path') . '/shared/.opendxp.installed')))) {
+        writeln('<comment>OpenDXP not installed yet, database backup skipped.</comment>');
 
+        return;
+    }
+    
     $db = get('database');
     $backupPath = get('deploy_path') . '/shared/backups';
     $backupTime = new \DateTime('now', new \DateTimeZone('Europe/Zurich'));
